@@ -37,7 +37,7 @@ Webflow Page (template cloning — design in Webflow, populate in JS)
 | Data source | Google Sheets + Apps Script | Free, familiar UI, no learning curve |
 | Interior viewer | Static image (Phase 1), 360 panorama (Phase 2) | Deadline constraint |
 | Financing | Full price only, no calculator (Phase 1) | No BG financial partner yet |
-| Currency | EUR primary + BGN secondary (fixed rate 1.95583) | BG pegged to EUR |
+| Currency | EUR only (BGN secondary line removed 2026-12-01; JS removes leftover `[data-cfg-total-bgn]` / `[data-summary-total-bgn]` elements) | Bulgaria is in the eurozone; mandatory dual display ended 2026-08-08 |
 | "Continue" flow | Summary page + inquiry form + test drive CTA | Phase 2: pre-order ~600 EUR deposit |
 | Navigation | No model picker on configurator, URL determines model | Homepage has separate model picker |
 | Wheels | Show step if model has options (mirror DE site) | Consistency |

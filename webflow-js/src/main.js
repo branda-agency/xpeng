@@ -1682,8 +1682,6 @@ const MOCK_DATA = {
   },
 };
 
-const EUR_TO_BGN = 1.95583;
-
 /* ----------------------------------------------------------------
    PRICE VISIBILITY TOGGLE
    ----------------------------------------------------------------
@@ -1820,7 +1818,7 @@ function calculateTotal(state) {
     return sum + (item?.price || 0);
   }, 0);
   const totalEur = base + color + interior + wheels + acc;
-  return { totalEur, totalBgn: Math.round(totalEur * EUR_TO_BGN) };
+  return { totalEur };
 }
 
 // ---- Rendering ----
@@ -2308,11 +2306,11 @@ function bindAccordions(root) {
 }
 
 function updatePrice(root, state) {
-  const { totalEur, totalBgn } = calculateTotal(state);
+  const { totalEur } = calculateTotal(state);
   const eurEl = root.querySelector('[data-cfg-total-eur]');
-  const bgnEl = root.querySelector('[data-cfg-total-bgn]');
   if (eurEl) eurEl.textContent = SHOW_PRICES ? formatPrice(totalEur) + ' EUR' : '';
-  if (bgnEl) bgnEl.textContent = SHOW_PRICES ? formatPrice(totalBgn) + ' лв.' : '';
+  // Prices are EUR only (BGN line dropped 2026-12-01). Remove the leftover Webflow element.
+  root.querySelector('[data-cfg-total-bgn]')?.remove();
 }
 
 function updateActiveStates(root, state) {
@@ -2550,7 +2548,7 @@ function reconstructConfig(data, params) {
     selectedInterior: interior,
     selectedWheels: selectedWheels,
     selectedAccessories: accessories,
-    totals: { totalEur: totalEur, totalBgn: Math.round(totalEur * EUR_TO_BGN) }
+    totals: { totalEur: totalEur }
   };
 }
 
@@ -2648,8 +2646,9 @@ function renderSummary(root, config) {
   // Totals
   var totalEur = root.querySelector('[data-summary-total-eur]');
   if (totalEur) totalEur.textContent = SHOW_PRICES ? formatPrice(config.totals.totalEur) + ' EUR' : '';
+  // Prices are EUR only (BGN line dropped 2026-12-01). Remove the leftover Webflow element.
   var totalBgn = root.querySelector('[data-summary-total-bgn]');
-  if (totalBgn) totalBgn.textContent = SHOW_PRICES ? formatPrice(config.totals.totalBgn) + ' лв.' : '';
+  if (totalBgn) totalBgn.remove();
 
   // Test drive link
   var tdLink = root.querySelector('[data-summary-test-drive]');
