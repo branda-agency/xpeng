@@ -2977,6 +2977,7 @@ var FIND_US_STORES = [
     lat: 43.223110,
     lng: 27.870746,
     phone: '052 808 808',
+    phones: ['052 808 808', '0887 000 306'],
     email: 'info@bulauto.com',
     coverImage: '',
     services: [
@@ -2985,6 +2986,7 @@ var FIND_US_STORES = [
         label: 'Шоурум',
         status: 'open',
         phone: '052 808 808',
+        phones: ['052 808 808', '0887 000 306'],
         email: 'info@bulauto.com',
         link: '',
         hours: {}
@@ -3198,15 +3200,22 @@ function initFindUs() {
       else emailRow.remove();
     }
     if (phoneRow) {
-      if (svc && svc.phone) {
-        setField(phoneRow, 'phone', svc.phone);
-        if (phoneRow.tagName === 'A') {
-          phoneRow.setAttribute('href', 'tel:' + svc.phone.replace(/[^\d+]/g, ''));
-          phoneRow.addEventListener('click', function(e) { e.stopPropagation(); });
+      /* `phones` lists every number (Varna has two, BAI 2026-12-01); the
+         template row is cloned once per extra number. */
+      var phones = svc ? (svc.phones || (svc.phone ? [svc.phone] : [])) : [];
+      if (!phones.length) { phoneRow.remove(); return; }
+      var tpl = phoneRow.cloneNode(true);
+      var prev = null;
+      phones.forEach(function(num) {
+        var row = prev ? tpl.cloneNode(true) : phoneRow;
+        setField(row, 'phone', num);
+        if (row.tagName === 'A') {
+          row.setAttribute('href', 'tel:' + num.replace(/[^\d+]/g, ''));
+          row.addEventListener('click', function(e) { e.stopPropagation(); });
         }
-      } else {
-        phoneRow.remove();
-      }
+        if (prev) prev.parentNode.insertBefore(row, prev.nextSibling);
+        prev = row;
+      });
     }
   }
 
@@ -3793,7 +3802,7 @@ function initFindUs() {
           '<span itemprop="streetAddress">' + store.address + '</span>' +
         '</div>' +
         '<div><span itemprop="email">' + store.email + '</span></div>' +
-        '<div><span itemprop="telephone">' + store.phone + '</span></div>' +
+        (store.phones || [store.phone]).map(function(t) { return '<div><span itemprop="telephone">' + t + '</span></div>'; }).join('') +
         '<div>' + store.services.map(function(s) { return '<span>' + s.label + '</span>'; }).join('') + '</div>' +
         hours +
         '<div itemprop="geo" itemscope itemtype="https://schema.org/GeoCoordinates">' +
