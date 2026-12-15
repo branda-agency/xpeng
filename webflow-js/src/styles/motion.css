@@ -363,10 +363,11 @@
   -webkit-user-drag: none;
 }
 
-/* g9-v2, l03 and g9l frame sets already fill the frame like the 1.3x-scaled g6/p7plus sets */
+/* g9-v2, l03, g9l and l05 frame sets already fill the frame like the 1.3x-scaled g6/p7plus sets */
 [data-360="g9"] [data-rotate-frame],
 [data-360="l03"] [data-rotate-frame],
-[data-360="g9l"] [data-rotate-frame] {
+[data-360="g9l"] [data-rotate-frame],
+[data-360="l05"] [data-rotate-frame] {
   transform: scale(1);
 }
 
