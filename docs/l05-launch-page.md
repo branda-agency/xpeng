@@ -16,8 +16,8 @@
 - Асети: папка **L05** `6b2120694b965c1580242835`. Карта име → asset id: `assets/L05/webflow-assets-v2.json`.
 - Секциите, текстовете и снимките са описани в `docs/l05-build-spec.json` (43 секции, колона `hq` = редове от guideline-а).
 - `main.js`: `l05` в `PRODUCT_SLUGS`; `motion.css`: селектори за mega менюто (commit 4c68555).
-- Временен компонент `tabbed-carousel-tmp` (`ec6aa5aa-0bae-b847-b278-ae7f062a12ea`): с него се клонират
-  tabbed-carousel секции (transform с `replace: false` → insert instance → unlink). Няма инстанции на страници.
+- Клониране на tabbed-carousel секция: transform с `replace: false` → insert instance → unlink; помощният компонент
+  (`tabbed-carousel-tmp`) се unregister-ва след това (направено 2026-12-15).
 
 ## Структура (HQ модул → наши секции)
 | Глава | HQ модули | Наши секции (n от спецификацията) |
@@ -40,7 +40,7 @@
 - **AVIF: не с `sips`.** Файловете от `sips -s format avif` се показват празни в Chrome при част от размерите
   (тествано 2026-12-15: 2226×1113 и 1419×948 празни, 1800×1200 наред). Работи `ffmpeg -c:v libsvtav1 -crf 28 -svtav1-params avif=1`
   с четни размери (`assets/L05/upload-v2/`). `libaom-av1` в ffmpeg дава „Cannot allocate memory“ на тази машина.
-  Старите 70 счупени AVIF асета са още в папка L05 (id-та: `assets/L05/webflow-assets-old-avif-ids.json`), за изтриване.
+  Старите 70 счупени AVIF асета са изтрити от Webflow на 2026-12-15 (папка L05 = 81 асета, всички в употреба).
 - Hero видео: HQ 15 s клипове → H.264 CRF 25, без аудио, faststart: `https://xpeng.b-cdn.net/c-l05.mp4` (4,9 MB) и
   `c-l05-mobile.mp4` (2,5 MB); на `<video>` елементите е зададен атрибут `src`. Постери: `l05-r003-pc.avif` / `l05-r003-mob.avif`.
 - 360: HQ sprite `L05-360-EV.png` (36 × 1000×466) → 36 кадъра 1600×1200 WebP в Bunny `360/l05/0–35.webp`;
