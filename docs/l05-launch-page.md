@@ -29,7 +29,7 @@
 | NGP | Banner, Magazine (2 дълги карти) | fullscreen 30, cards 31–32 (текстовете са съкратени) |
 | Задвижване | Banner, Split content (BEV), Triple desc (REEV), Split content (V2L), Carousel Pic (4) | fullscreen 33, featured-spec 34–35, card 36, tabbed 37, card 38 |
 | Безопасност | Banner, Carousel Pic (2), Magazine (16 функции), Carousel Pic (3) | fullscreen 39, cards 40–41, featured-spec 42, tabbed 43 |
-| Край | Form, APP & Disclaimer | contact-form, app-promo, Subscribe, disclaimer (6 бележки ¹–⁶), Footer |
+| Край | Form, APP & Disclaimer | contact-form (снимка: рендер на прозрачен фон `l05-r047-pc.webp`, както при другите модели; не lifestyle кадър), app-promo, Subscribe, disclaimer (6 бележки ¹–⁶), Footer |
 
 Пропуснати HQ модули: **Flash Card** (6 тийзър карти, повтарят началото на всяка глава; визията на карта 1 отваря
 екстериора), **video** (пълният TVC, няма видео секция), **Rotate Car** (360 е на началната), **Specification** (няма нива/цени).
